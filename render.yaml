@@ -1,0 +1,15 @@
+# Optional. Render can also be configured entirely by hand in the dashboard
+# (see README) — this file just lets you recreate the same setup with one
+# click via "New +" → "Blueprint" if you ever redeploy from scratch.
+services:
+  - type: web
+    name: mystique-clinic-backend
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: TURSO_DATABASE_URL
+        sync: false
+      - key: TURSO_AUTH_TOKEN
+        sync: false
